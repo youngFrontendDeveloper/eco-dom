@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="WP Consent Manager">
+    <description>WordPress Coding Standards for the local WP Consent Manager plugin.</description>
+    <file>../wp-content/plugins/wp-consent-manager</file>
+    <arg name="basepath" value="../wp-content/plugins/wp-consent-manager"/>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <config name="minimum_supported_wp_version" value="6.0"/>
+    <config name="testVersion" value="8.1-"/>
+    <rule ref="WordPress"/>
+    <rule ref="WordPress-Docs"/>
+</ruleset>

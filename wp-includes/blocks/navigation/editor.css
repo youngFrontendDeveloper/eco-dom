@@ -138,7 +138,7 @@
   visibility: visible;
   opacity: 1;
   display: flex;
-  flex-direction: column;  
+  flex-direction: column;
 }
 
 .is-dragging-components-draggable .wp-block-navigation-link > .wp-block-navigation__container {

@@ -1,0 +1,24 @@
+{
+  "name": "wp-consent-manager-dev-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local quality checks for WP Consent Manager WordPress plugin",
+  "type": "module",
+  "scripts": {
+    "lint": "npm run lint:php && npm run lint:js && npm run lint:css",
+    "lint:php": "node scripts/lint-php-native.mjs",
+    "lint:php:native": "node scripts/lint-php-native.mjs",
+    "lint:php:parser": "node scripts/lint-php.mjs",
+   "lint:js": "node scripts/lint-js.mjs",
+    "lint:css": "stylelint \"../wp-content/plugins/wp-consent-manager/**/*.css\"",
+    "lint:all": "npm run lint",
+    "probe": "node scripts/probe-parser.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "php-parser": "^3.3.7",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1"
+  }
+}

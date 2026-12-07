@@ -403,7 +403,6 @@
 .wp-block-navigation__responsive-container.is-menu-open {
   position: fixed;
   top: 159px;
-  padding: 0 16px;
 }
 @media (min-width: 782px) {
   .wp-block-navigation__responsive-container.is-menu-open {
@@ -445,10 +444,6 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
   left: 0;
   bottom: 0;
   right: 0;
- 
-}
-.wp-block-navigation__responsive-container.is-menu-open .has-modal-open {
-  padding: 0 16px;
 }
 
 .components-button.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open,

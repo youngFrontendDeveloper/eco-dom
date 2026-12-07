@@ -143,7 +143,7 @@ export default function Edit({ attributes, setAttributes }) {
                                     <input className="calc__consent-input" type="checkbox" disabled />
                                     <span>
                                         Я даю согласие на обработку моих персональных данных в целях оформления и исполнения заказа, а также подтверждаю, что ознакомился(ась) с
-                                        {' '}<a href="/privacy-policy">Политикой конфиденциальности</a>
+                                        {' '}<a href="/privacy-policy">Политикой обработки персональных данных</a>
                                         {' '}и{' '}
                                         <a href="/user-agreement">Пользовательским соглашением</a>
                                     </span>

@@ -302,6 +302,13 @@ body:not(.home) .wp-site-blocks > header {
     user-select: none;
 }
 
+@media (max-width: 1399px) and (min-width: 1101px) {
+    .site-footer__cols {
+        grid-template-columns: 1.5fr repeat(4, 1fr) 1.5fr;
+        gap: 0 24px;
+    }
+}
+
 @media (max-width: 1100px) {
     .site-footer { padding: 32px var(--eco-gutter) 96px; }
     .site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }

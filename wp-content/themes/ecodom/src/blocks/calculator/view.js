@@ -91,25 +91,39 @@ document.querySelectorAll('.calc__panel').forEach((form) => {
         data.append('nonce', form.dataset.nonce);
         submit.disabled = true;
 
+        let response;
         try {
-            const response = await fetch(form.dataset.ajax, { method: 'POST', body: data });
-            const json = await response.json();
-            if (!json.success) {
-                fail(json.data?.message || 'Не удалось отправить заявку. Попробуйте ещё раз.');
-                submit.disabled = false;
-                return;
-            }
-            steps.forEach((s) => {
-                s.hidden = true;
-            });
-            done.querySelector('.calc__done-text').textContent = json.data.message;
-            done.hidden = false;
-            bar.hidden = true;
-            setTimeout(restart, THANKS_MS);
-        } catch (err) {
-            fail('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.');
+            response = await fetch(form.dataset.ajax, { method: 'POST', body: data });
+        } catch (error) {
+            console.error('Calculator lead request failed:', error);
+            fail('Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.');
             submit.disabled = false;
+            return;
         }
+
+        let json;
+        try {
+            json = await response.json();
+        } catch (error) {
+            console.error('Calculator lead response was not valid JSON:', error);
+            fail('Сервер вернул некорректный ответ. Пожалуйста, попробуйте позже.');
+            submit.disabled = false;
+            return;
+        }
+
+        if (!response.ok || !json?.success) {
+            fail(json?.data?.message || 'Не удалось отправить заявку. Попробуйте ещё раз.');
+            submit.disabled = false;
+            return;
+        }
+
+        steps.forEach((s) => {
+            s.hidden = true;
+        });
+        done.querySelector('.calc__done-text').textContent = json.data.message;
+        done.hidden = false;
+        bar.hidden = true;
+        setTimeout(restart, THANKS_MS);
     });
 
     show(0);

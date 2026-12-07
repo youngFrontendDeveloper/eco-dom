@@ -98,7 +98,7 @@ $messengers = [
                     <input class="calc__consent-input" type="checkbox" name="consent" value="1" required>
                     <span>
                         Я даю согласие на обработку моих персональных данных в целях оформления и исполнения заказа, а также подтверждаю, что ознакомился(ась) с
-                        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Политикой конфиденциальности</a>
+                        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>
                         и
                         <a href="/user-agreement" target="_blank" rel="noopener noreferrer">Пользовательским соглашением</a>
                     </span>

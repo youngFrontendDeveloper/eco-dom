@@ -1,0 +1,119 @@
+.projects-archive {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: clamp(48px, 7vw, 96px) var(--eco-gutter) 80px;
+
+    &__title {
+        margin: 0 0 clamp(28px, 4vw, 48px);
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 500;
+        line-height: 1.1;
+    }
+
+    &__grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li { margin: 0; }
+    }
+}
+
+.project-archive-card {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(31, 37, 45, 0.08);
+
+    &__link {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        color: inherit;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 2px solid #1f252d;
+            outline-offset: -4px;
+        }
+    }
+
+    &__image {
+        display: grid;
+        aspect-ratio: 16 / 10;
+        place-items: center;
+        overflow: hidden;
+        background: #e8e8e8;
+        color: #666b70;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.25s ease;
+        }
+    }
+
+    &__link:hover &__image img { transform: scale(1.03); }
+
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 22px;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: clamp(20px, 2.2vw, 26px);
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    &__price {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding-top: 18px;
+        border-top: 1px solid rgba(31, 37, 45, 0.12);
+
+        span {
+            color: #666b70;
+            font-size: 13px;
+        }
+
+        strong {
+            font-size: clamp(18px, 2vw, 22px);
+            font-weight: 600;
+        }
+    }
+}
+
+.projects-archive .wp-block-query-pagination {
+    gap: 12px;
+    margin-top: 48px;
+}
+
+@media (max-width: 900px) {
+    .projects-archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .projects-archive {
+        padding-bottom: 56px;
+
+        &__grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .project-archive-card__body { padding: 18px; }
+}

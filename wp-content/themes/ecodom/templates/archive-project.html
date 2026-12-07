@@ -1,0 +1,27 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"projects-archive","layout":{"type":"default"}} -->
+<main class="wp-block-group projects-archive">
+    <!-- wp:heading {"level":1,"className":"projects-archive__title"} -->
+    <h1 class="wp-block-heading projects-archive__title">Все проекты</h1>
+    <!-- /wp:heading -->
+
+    <!-- wp:query {"query":{"perPage":12,"pages":0,"offset":0,"postType":"project","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
+    <div class="wp-block-query">
+        <!-- wp:post-template {"className":"projects-archive__grid"} -->
+        <!-- wp:ecodom/project-archive-card /-->
+        <!-- /wp:post-template -->
+
+        <!-- wp:query-no-results -->
+        <p>Пока проектов нет. Добавьте их в разделе «Проекты домов».</p>
+        <!-- /wp:query-no-results -->
+
+        <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+        <!-- wp:query-pagination-previous {"label":"Назад"} /-->
+        <!-- wp:query-pagination-numbers /-->
+        <!-- wp:query-pagination-next {"label":"Вперёд"} /-->
+        <!-- /wp:query-pagination -->
+    </div>
+    <!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

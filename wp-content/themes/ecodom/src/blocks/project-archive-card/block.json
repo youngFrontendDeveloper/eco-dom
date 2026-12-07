@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ecodom/project-archive-card",
+  "title": "Карточка проекта",
+  "category": "ecodom",
+  "description": "Карточка текущего проекта для архива.",
+  "usesContext": ["postId"],
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "inserter": false
+  }
+}

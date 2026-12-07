@@ -44,6 +44,9 @@ $default_images = [
             $layout = $tab['layout'] ?? 'intro';
             $image = ecodom_media_url($tab, get_theme_file_uri('assets/img/' . ($default_images[$layout] ?? $default_images['intro'])));
             $video = $tab['videoUrl'] ?? '';
+            if (0 === $i && 'intro' === $layout && '' === $video) {
+                $video = get_theme_file_uri('assets/video/building.mp4');
+            }
             ?>
             <div class="about__panel about__panel--<?= esc_attr($layout) ?>" role="tabpanel" id="<?= esc_attr("$uid-panel-$i") ?>"
                 aria-labelledby="<?= esc_attr("$uid-tab-$i") ?>"<?= $active ? '' : ' hidden' ?>>

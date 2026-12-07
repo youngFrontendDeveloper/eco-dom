@@ -86,13 +86,23 @@ function ecodom_handle_lead(): void
         'post_content' => $body,
     ]);
 
+    if (!$post_id || is_wp_error($post_id)) {
+        wp_send_json_error(['message' => 'Не удалось сохранить заявку. Пожалуйста, попробуйте позже.'], 500);
+    }
+
     $to = apply_filters('ecodom_lead_recipient', get_option('admin_email'));
-    wp_mail(
+    $mail_sent = wp_mail(
         $to,
         'Новая заявка с калькулятора: ' . $name,
-        $body . "\n\n" . ($post_id && !is_wp_error($post_id) ? admin_url("post.php?post=$post_id&action=edit") : ''),
+        $body . "\n\n" . admin_url("post.php?post=$post_id&action=edit"),
         $email ? ['Reply-To: ' . $email] : []
     );
+
+    if (!$mail_sent) {
+        wp_send_json_error([
+            'message' => 'Заявка сохранена, но не удалось отправить уведомление по email. Повторно отправлять форму не нужно.',
+        ], 502);
+    }
 
     wp_send_json_success(['message' => 'Спасибо! Мы получили заявку и свяжемся с вами в ближайшее время.']);
 }

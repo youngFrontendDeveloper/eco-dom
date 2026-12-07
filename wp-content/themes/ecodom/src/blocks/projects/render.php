@@ -18,7 +18,7 @@ foreach ($query->posts as $post) {
     $cards[] = [
         'title'  => get_the_title($post),
         'url'    => get_permalink($post),
-        'image'  => get_the_post_thumbnail_url($post, 'large') ?: '',
+        'image'  => get_the_post_thumbnail_url($post, 'large') ?: get_the_post_thumbnail_url($post, 'full') ?: '',
         'area'   => $meta('area'),
         'floors' => $meta('floors'),
         'rooms'  => $meta('rooms'),
@@ -61,7 +61,11 @@ $meta_row = static function (string $html) use ($icon): string {
 
         <div class="projects__track" tabindex="0" role="region" aria-label="<?= esc_attr($attributes['heading']) ?>">
             <?php foreach ($cards as $card) : ?>
+                <?php $card_has_link = !empty($card['url']); ?>
                 <article class="project-card">
+                    <?php if ($card_has_link) : ?>
+                        <a class="project-card__anchor" href="<?= esc_url($card['url']) ?>" aria-label="<?= esc_attr(sprintf(__('Подробнее: %s', 'ecodom'), wp_strip_all_tags($card['title']))) ?>">
+                    <?php endif; ?>
                     <div class="project-card__photo">
                         <?php if ($card['image']) : ?>
                             <img src="<?= esc_url($card['image']) ?>" alt="<?= esc_attr(wp_strip_all_tags($card['title'])) ?>" loading="lazy">
@@ -92,11 +96,16 @@ $meta_row = static function (string $html) use ($icon): string {
                                     <span class="project-card__price-value"><?= esc_html(number_format((float) $card['price'], 0, '', ' ')) ?> руб</span>
                                 <?php endif; ?>
                             </div>
-                            <a class="project-card__link" href="<?= esc_url($card['url'] ?: '#') ?>" aria-label="<?= esc_attr(sprintf(__('Подробнее: %s', 'ecodom'), wp_strip_all_tags($card['title']))) ?>">
+                            <?php if ($card_has_link) : ?>
+                            <span class="project-card__link" aria-hidden="true">
                                 <img src="<?= $arrow_dark ?>" alt="" width="21" height="21">
-                            </a>
+                            </span>
+                            <?php endif; ?>
                         </div>
                     </div>
+                    <?php if ($card_has_link) : ?>
+                        </a>
+                    <?php endif; ?>
                 </article>
             <?php endforeach; ?>
         </div>

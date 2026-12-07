@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ecodom/contact-info",
+  "title": "Контакты компании",
+  "category": "ecodom",
+  "description": "Выводит контакты компании из общих настроек сайта.",
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "default": "page"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "inserter": false
+  }
+}

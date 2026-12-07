@@ -87,6 +87,19 @@
     scroll-snap-align: start;
     overflow: hidden;
 
+    &__anchor {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        color: inherit;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 2px solid #1f252d;
+            outline-offset: -4px;
+        }
+    }
+
     &__photo {
         height: 250px;
         border-radius: 12px;
@@ -166,10 +179,10 @@
         border-radius: 55px;
         filter: drop-shadow(0 4px 4.5px rgba(0, 0, 0, 0.1));
         transition: background 0.2s;
-
-        &:hover { background: rgba(31, 37, 45, 0.06); }
     }
 }
+
+.project-card__anchor:hover .project-card__link { background: rgba(31, 37, 45, 0.06); }
 
 @media (max-width: 1400px) {
     .projects {
